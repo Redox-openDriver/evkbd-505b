@@ -1,0 +1,11 @@
+[package]
+name = "evkbd-core"
+version = "0.1.0"
+description = "Служебный канал клавиатур на контроллере Evision (GamePro MK130R, 320f:505b) без привязки к ОС"
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+publish = false
+
+[dependencies]
+libm = "0.2"

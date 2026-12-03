@@ -1,0 +1,11 @@
+[Unit]
+Description=GamePro MK130R lights in newm's colours
+After=evkbdd.service
+
+[Service]
+ExecStart=%h/.local/bin/evkbd-follow
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=default.target

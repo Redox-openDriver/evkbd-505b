@@ -1,0 +1,94 @@
+schema = 3
+
+[driver]
+id = "evkbd-505b"
+family = "evkbd"
+name = "evkbd"
+category = "keyboard"
+status = "alpha"
+version = "0.1.0"
+license = "AGPL-3.0-or-later"
+repository = "https://github.com/Redox-openDriver/evkbd-505b"
+keywords = ["keyboard", "RGB", "per-key lighting", "lighting effects", "macros", "remap", "Evision", "320f:505b", "GamePro", "MK130R", "60%", "Redox"]
+default_language = "ru"
+
+[tags]
+vendor = ["gamepro", "evision"]
+class = ["keyboard"]
+device = ["usb:320f:505b"]
+sensor = ["60-percent", "61-keys", "per-key-rgb"]
+bus = ["usb"]
+os = ["linux"]
+arch = ["x86_64"]
+libc = ["glibc"]
+init = ["systemd-user"]
+integration = ["hidraw", "udev", "hwdb", "wayland", "newm"]
+language = ["ru", "en"]
+
+[text.ru]
+title = "Открытый драйвер клавиатуры GamePro MK130R"
+summary = "Подсветка, тихие эффекты, раскладка, макросы и запуск программ для клавиатуры на контроллере Evision — без программы производителя."
+description = """
+evkbd говорит с клавиатурой через её служебный канал HID.
+Подсветку рисует служба от имени пользователя живыми кадрами, а в память клавиатуры для этого ничего не пишется.
+Раскладку и макросы служба пишет в клавиатуру только по команде пользователя и хранит копию каждой записанной раскладки; прошивку не трогает никогда.
+Набранные буквы и номера клавиш служба не видит и не хранит.
+Версии для Redox пока нет: протокол и движок в core написаны без std и готовы к переносу.
+"""
+disclaimer = "Независимый открытый проект. Не связан с GamePro и Evision; названия указаны только для обозначения совместимой клавиатуры."
+features = [
+  "девять тихих эффектов одним цветом, плавные переходы между ними",
+  "цвет клавиатуры следует за цветами newm",
+  "переназначение клавиш и макросы в памяти клавиатуры",
+  "текстовые макросы печатают точный текст при любой раскладке",
+  "запуск доверенных программ мультимедийными клавишами: проверка sha256, без shell",
+  "служба от имени пользователя, без root",
+]
+
+[text.en]
+title = "Open driver for the GamePro MK130R keyboard"
+summary = "Lighting, calm effects, remapping, macros and program launching for the Evision-based keyboard, with no vendor software."
+description = """
+evkbd talks to the keyboard over its vendor HID channel.
+A user service paints the lighting with live frames and writes nothing to the keyboard's memory for it.
+Remaps and macros are written to the keyboard only when the user asks, with a copy of every key table written, and the firmware is never touched.
+The service neither sees nor keeps the letters typed or the keys pressed.
+There is no Redox version yet: the protocol and engine in core are no_std and ready to be carried over.
+"""
+disclaimer = "An independent open project. Not affiliated with GamePro or Evision; the names only identify the compatible keyboard."
+features = [
+  "nine calm effects in one colour, with smooth changes between them",
+  "the keyboard's colour follows newm's colours",
+  "key remapping and macros stored in the keyboard",
+  "text macros type exact text whatever the layout",
+  "trusted programs started from the media keys: sha256 checked, no shell",
+  "a user service, no root",
+]
+
+[[device]]
+bus = "usb"
+vendor_id = "320f"
+product_id = "505b"
+vendor = "Evision (GamePro)"
+model = "GamePro MK130R"
+kind = "60% keyboard, 61 keys, per-key RGB, Outemu hot-swap switches"
+verified_firmware = "1.05"
+
+[platform.linux]
+status = "alpha"
+components = ["evkbdd", "evkbdctl", "evkbd-follow", "evkbd-dev"]
+requirements = [
+  "udev rule that gives the seat's user the keyboard's hidraw (linux/dist/70-evkbd-505b.rules)",
+  "hwdb entry that hides the keyboard's key echo and text codes from the system (linux/dist/70-evkbd-505b.hwdb)",
+  "for text macros: a compositor with zwp_virtual_keyboard_v1 (newm on Caulis 0.1.13)",
+]
+
+[platform.redox]
+status = "planned"
+components = []
+requirements = ["access to the keyboard's vendor HID report through usbhidd"]
+
+[links]
+readme = "README.md"
+security = "SECURITY.md"
+messages = "https://github.com/Redox-openDriver/drv-i18n"

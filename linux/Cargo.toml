@@ -1,0 +1,32 @@
+[package]
+name = "evkbd-linux"
+version = "0.1.0"
+description = "Клавиатура GamePro MK130R (Evision 320f:505b) на Linux: служебный канал через hidraw"
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+publish = false
+
+[dependencies]
+evkbd-core = { path = "../core" }
+drv-i18n = { git = "https://github.com/Redox-openDriver/drv-i18n", tag = "v0.1.1" }
+libc = "0.2"
+sha2 = "0.11.1"
+wayland-client = "0.31.15"
+wayland-protocols-misc = { version = "0.3.12", features = ["client"] }
+
+[[bin]]
+name = "evkbd-dev"
+path = "src/bin/evkbd-dev.rs"
+
+[[bin]]
+name = "evkbdd"
+path = "src/bin/evkbdd.rs"
+
+[[bin]]
+name = "evkbdctl"
+path = "src/bin/evkbdctl.rs"
+
+[[bin]]
+name = "evkbd-follow"
+path = "src/bin/evkbd-follow.rs"
